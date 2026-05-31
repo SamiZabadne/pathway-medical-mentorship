@@ -8,12 +8,12 @@ import React, { useState, useEffect } from "react";
    [EDIT: WEBSITE NAME]   -> brand / site name
    [EDIT: MENTOR NAME]    -> mentor's display name
    [EDIT: CONTACT EMAIL]  -> contact email address
-   [EDIT: SESSION IMAGE]  -> booking session image (replace the placeholder block)
+   [EDIT: SESSION IMAGE]  -> booking session image (replace the SVG block)
    [EDIT: TESTIMONIALS]   -> testimonial quotes & authors
-   [EDIT: PRICING]        -> pricing / package details (currently none shown)
+   [EDIT: PRICING]        -> pricing / package details
    [EDIT: CREDENTIALS]    -> resume-based credentials
 
-   NOTE: Payment is BANK TRANSFER ONLY. No online checkout is included.
+   NOTE: Payment is via e-transfer or PayPal following the session.
    ========================================================================== */
 
 // ---------------------------------------------------------------------------
@@ -24,25 +24,25 @@ const SITE = {
   subtitle:
     "Personalized guidance for medical students and residency applicants pursuing Canada, U.S., and UAE pathways.",
   mentorName: "Dr. Qasim",                      // [EDIT: MENTOR NAME]
-  email: "your.email@example.com",              // [EDIT: CONTACT EMAIL]
+  email: "hqismailmd@gmail.com",                // [EDIT: CONTACT EMAIL]
 };
 
-// [EDIT: TESTIMONIALS] — Replace the placeholder quotes and names below.
+// [EDIT: TESTIMONIALS] — Replace quotes and names here.
 const TESTIMONIALS = [
   {
     quote:
       "The mentorship helped me understand the application process clearly and stay organized.",
-    author: "Placeholder — Resident Applicant",
+    author: "Hasan Saleh",
   },
   {
     quote:
       "The interview preparation gave me confidence, structure, and practical feedback.",
-    author: "Placeholder — Medical Student",
+    author: "Maria Jimenez",
   },
   {
     quote:
       "The CV and personal statement support made my application feel much stronger.",
-    author: "Placeholder — IMG Applicant",
+    author: "Kate Lapinski",
   },
 ];
 
@@ -194,16 +194,16 @@ function Header() {
           : "bg-transparent"
       }`}
     >
-      <nav className="max-w-6xl mx-auto px-5 md:px-8 h-16 md:h-20 flex items-center justify-between">
-        {/* [EDIT: WEBSITE NAME] — text logo */}
-        <a href="#home" className="flex items-center gap-2 group">
+      <nav className="max-w-6xl mx-auto px-5 md:px-8 h-16 md:h-20 grid grid-cols-[auto_1fr_auto] items-center gap-4">
+        {/* Left: [EDIT: WEBSITE NAME] — text logo */}
+        <a href="#home" className="flex items-center gap-2 group justify-self-start">
           <span className="text-lg md:text-xl font-serif tracking-tight text-stone-800">
             {SITE.name}
           </span>
         </a>
 
-        {/* Desktop nav */}
-        <div className="hidden lg:flex items-center gap-7">
+        {/* Center: desktop nav links */}
+        <div className="hidden lg:flex items-center justify-center gap-7">
           {NAV_LINKS.map((l) => (
             <a
               key={l.href}
@@ -213,27 +213,34 @@ function Header() {
               {l.label}
             </a>
           ))}
-          <PrimaryButton href="#contact" className="!px-5 !py-2.5">
-            Book a Consultation
-          </PrimaryButton>
         </div>
 
-        {/* Mobile toggle */}
-        <button
-          aria-label="Toggle menu"
-          onClick={() => setOpen((v) => !v)}
-          className="lg:hidden p-2 text-stone-700"
-        >
-          <Icon
-            path={
-              open ? (
-                <path d="M6 6l12 12M18 6 6 18" />
-              ) : (
-                <path d="M3 6h18M3 12h18M3 18h18" />
-              )
-            }
-          />
-        </button>
+        {/* Spacer placeholder for mobile (keeps grid balanced) */}
+        <div className="lg:hidden" />
+
+        {/* Right: CTA on desktop, hamburger on mobile */}
+        <div className="justify-self-end flex items-center">
+          <div className="hidden lg:block">
+            <PrimaryButton href="#contact" className="!px-5 !py-2.5">
+              Book a Consultation
+            </PrimaryButton>
+          </div>
+          <button
+            aria-label="Toggle menu"
+            onClick={() => setOpen((v) => !v)}
+            className="lg:hidden p-2 text-stone-700"
+          >
+            <Icon
+              path={
+                open ? (
+                  <path d="M6 6l12 12M18 6 6 18" />
+                ) : (
+                  <path d="M3 6h18M3 12h18M3 18h18" />
+                )
+              }
+            />
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
@@ -445,14 +452,14 @@ function Services() {
       icon: icons.doc,
       title: "CV & Personal Statement Review",
       mode: "Zoom or written feedback",
-      desc: "A focused review of your CV and/or personal statement \u2014 refining structure, wording, achievements, and presentation so your application reads clearly and authentically. Pricing depends on scope; please reach out for a quote.",
+      desc: "A focused review of your CV and/or personal statement, refining structure, wording, achievements, and presentation so your application reads clearly and authentically. Pricing depends on scope; please reach out for a quote.",
       price: null,
     },
     {
       icon: icons.compass,
       title: "Customized Sessions & Packages",
       mode: "Zoom",
-      desc: "Is there a specific area you'd like to focus on \u2014 a challenging interview question, a difficult case, or a particular residency pathway? Customized sessions and multi-session packages can always be arranged to suit your goals.",
+      desc: "Is there a specific area you'd like to focus on, such as a challenging interview question, a difficult case, or a particular residency pathway? Customized sessions and multi-session packages can always be arranged to suit your goals.",
       price: null,
     },
     {
@@ -478,7 +485,7 @@ function Services() {
           <SectionHeading
             eyebrow="What I Do"
             title="Mentorship Services"
-            intro="Case by case, based on your own individual needs, I help you prepare for medical exams, clinical rotations, and residency applications across Canadian, U.S., and UAE pathways \u2014 refining your skills and strategy to support your readiness and success."
+            intro="Case by case, based on your own individual needs, I help you prepare for medical exams, clinical rotations, and residency applications across Canadian, U.S., and UAE pathways, refining your skills and strategy to support your readiness and success."
           />
         </Reveal>
 
@@ -556,8 +563,8 @@ function Services() {
         <Reveal>
           <p className="mt-10 text-center text-sm text-stone-500 max-w-2xl mx-auto">
             Sessions are paid following your session via e-transfer or PayPal.
-            Group sessions and multi-session packages may also be arranged &mdash;
-            please{" "}
+            Group sessions and multi-session packages may also be arranged.
+            Please{" "}
             <a
               href="#contact"
               className="text-amber-800 underline underline-offset-2 hover:text-amber-900"
@@ -705,6 +712,195 @@ function CredentialsBanner() {
 }
 
 // ---------------------------------------------------------------------------
+// SESSION IMAGES (clean SVG illustrations — replace with your own photos if desired)
+// ---------------------------------------------------------------------------
+// [EDIT: SESSION IMAGE] — To use a real photo, replace these components with
+// e.g. <img src="/your-image.jpg" alt="..." className="w-full h-full object-cover" />
+
+function SessionImage1Hour() {
+  return (
+    <svg
+      viewBox="0 0 400 320"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-full h-full"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#efe7d8" />
+          <stop offset="100%" stopColor="#e0d3b8" />
+        </linearGradient>
+        <linearGradient id="screen1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="100%" stopColor="#faf6ee" />
+        </linearGradient>
+      </defs>
+      <rect width="400" height="320" fill="url(#bg1)" />
+
+      {/* soft decorative circles */}
+      <circle cx="60" cy="50" r="42" fill="#c8b896" opacity="0.35" />
+      <circle cx="355" cy="280" r="55" fill="#a08868" opacity="0.2" />
+
+      {/* laptop base */}
+      <ellipse cx="200" cy="244" rx="120" ry="6" fill="#000" opacity="0.08" />
+      <rect x="90" y="225" width="220" height="14" rx="3" fill="#8a6f4d" />
+      <rect x="100" y="100" width="200" height="128" rx="7" fill="#5c4a32" />
+      <rect x="108" y="108" width="184" height="112" rx="3" fill="url(#screen1)" />
+
+      {/* case card on screen — patient silhouette */}
+      <circle cx="140" cy="140" r="13" fill="#c8b896" />
+      <path d="M 122 168 Q 122 155 140 155 Q 158 155 158 168 L 158 175 L 122 175 Z" fill="#c8b896" />
+
+      {/* notes next to silhouette */}
+      <rect x="170" y="128" width="100" height="4" rx="2" fill="#a08868" />
+      <rect x="170" y="138" width="85" height="3" rx="1.5" fill="#d4c4a8" />
+      <rect x="170" y="146" width="95" height="3" rx="1.5" fill="#d4c4a8" />
+      <rect x="170" y="154" width="70" height="3" rx="1.5" fill="#d4c4a8" />
+
+      {/* progress bar */}
+      <rect x="125" y="190" width="150" height="6" rx="3" fill="#efe7d8" />
+      <rect x="125" y="190" width="85" height="6" rx="3" fill="#a08868" />
+      <rect x="125" y="204" width="60" height="3" rx="1.5" fill="#d4c4a8" />
+
+      {/* stethoscope curve */}
+      <path
+        d="M 295 55 Q 325 75 325 110 Q 325 142 305 152"
+        stroke="#5c4a32"
+        strokeWidth="3"
+        fill="none"
+        strokeLinecap="round"
+      />
+      <circle cx="295" cy="53" r="6" fill="#3d3225" />
+      <circle cx="305" cy="152" r="9" fill="#5c4a32" />
+      <circle cx="305" cy="152" r="4" fill="#8a6f4d" />
+
+      {/* speech bubble */}
+      <path
+        d="M 38 130 Q 38 108 60 108 L 110 108 Q 132 108 132 130 L 132 158 Q 132 180 110 180 L 88 180 L 76 195 L 80 180 L 60 180 Q 38 180 38 158 Z"
+        fill="#ffffff"
+        stroke="#c8b896"
+        strokeWidth="1.5"
+      />
+      <circle cx="65" cy="144" r="2.5" fill="#a08868" />
+      <circle cx="85" cy="144" r="2.5" fill="#a08868" />
+      <circle cx="105" cy="144" r="2.5" fill="#a08868" />
+
+      {/* small clock badge */}
+      <circle cx="345" cy="95" r="24" fill="#ffffff" stroke="#a08868" strokeWidth="1.8" />
+      <text
+        x="345"
+        y="101"
+        textAnchor="middle"
+        fontSize="13"
+        fontWeight="600"
+        fill="#5c4a32"
+        fontFamily="Georgia, 'Times New Roman', serif"
+      >
+        1h
+      </text>
+    </svg>
+  );
+}
+
+function SessionImage2Hour() {
+  return (
+    <svg
+      viewBox="0 0 400 320"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-full h-full"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <defs>
+        <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#e6dcc8" />
+          <stop offset="100%" stopColor="#d4c4a8" />
+        </linearGradient>
+      </defs>
+      <rect width="400" height="320" fill="url(#bg2)" />
+
+      {/* decorative circles */}
+      <circle cx="355" cy="55" r="48" fill="#c8b896" opacity="0.35" />
+      <circle cx="45" cy="285" r="60" fill="#8a6f4d" opacity="0.18" />
+
+      {/* stacked case cards behind clipboard */}
+      <g transform="rotate(7 305 175)">
+        <rect x="255" y="115" width="105" height="135" rx="8" fill="#ffffff" stroke="#c8b896" strokeWidth="1.5" />
+        <circle cx="307" cy="145" r="11" fill="#c8b896" />
+        <rect x="275" y="170" width="65" height="3" rx="1.5" fill="#d4c4a8" />
+        <rect x="275" y="180" width="55" height="3" rx="1.5" fill="#d4c4a8" />
+        <rect x="275" y="190" width="60" height="3" rx="1.5" fill="#d4c4a8" />
+      </g>
+      <g transform="rotate(3 310 165)">
+        <rect x="260" y="105" width="105" height="135" rx="8" fill="#ffffff" stroke="#c8b896" strokeWidth="1.5" />
+        <circle cx="312" cy="135" r="11" fill="#a08868" />
+        <rect x="280" y="160" width="65" height="3" rx="1.5" fill="#d4c4a8" />
+        <rect x="280" y="170" width="55" height="3" rx="1.5" fill="#d4c4a8" />
+        <rect x="280" y="180" width="60" height="3" rx="1.5" fill="#d4c4a8" />
+      </g>
+
+      {/* clipboard */}
+      <ellipse cx="160" cy="285" rx="90" ry="4" fill="#000" opacity="0.08" />
+      <rect x="80" y="85" width="160" height="200" rx="10" fill="#ffffff" stroke="#c8b896" strokeWidth="1.8" />
+      {/* clip */}
+      <rect x="130" y="72" width="60" height="24" rx="5" fill="#8a6f4d" />
+      <rect x="142" y="80" width="36" height="9" rx="2" fill="#d4c4a8" />
+
+      {/* checklist items */}
+      <g>
+        {[105, 130, 155, 180, 205, 230, 255].map((y, i) => {
+          const checked = i < 5;
+          return (
+            <g key={i}>
+              <rect
+                x="98"
+                y={y}
+                width="13"
+                height="13"
+                rx="3"
+                fill={checked ? "#a08868" : "#faf6ee"}
+                stroke="#a08868"
+                strokeWidth="1.2"
+              />
+              {checked && (
+                <path
+                  d={`M 100.5 ${y + 7} L 104 ${y + 10.5} L 110 ${y + 3.5}`}
+                  stroke="#ffffff"
+                  strokeWidth="2"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              )}
+              <rect x="120" y={y + 2} width={i % 2 === 0 ? 95 : 105} height="3.5" rx="1.5" fill="#d4c4a8" />
+              <rect x="120" y={y + 9} width={i % 2 === 0 ? 75 : 85} height="2.5" rx="1.25" fill="#e6dcc8" />
+            </g>
+          );
+        })}
+      </g>
+
+      {/* large clock badge */}
+      <circle cx="58" cy="78" r="30" fill="#ffffff" stroke="#a08868" strokeWidth="2" />
+      <text
+        x="58"
+        y="84"
+        textAnchor="middle"
+        fontSize="15"
+        fontWeight="600"
+        fill="#5c4a32"
+        fontFamily="Georgia, 'Times New Roman', serif"
+      >
+        2h
+      </text>
+
+      {/* accent dots */}
+      <circle cx="375" cy="265" r="4" fill="#8a6f4d" />
+      <circle cx="362" cy="288" r="3" fill="#a08868" />
+      <circle cx="385" cy="290" r="2.5" fill="#c8b896" />
+    </svg>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // BOOKING & PAYMENT (e-transfer or PayPal, paid after session)
 // ---------------------------------------------------------------------------
 function Booking() {
@@ -715,14 +911,59 @@ function Booking() {
       mode: "Zoom",
       desc: "In a 1-hour private session on Zoom, tailored to your own individual needs, we will practice 2\u20133 cases followed by sample questions, constructive feedback, practical advice and tips for exam and interview readiness.",
       cost: "$65.00",
+      image: SessionImage1Hour,
     },
     {
       title: "Mock Session: 2-Hour Case-based Practice Private Session",
       mode: "Zoom",
       desc: "In a 2-hour private session on Zoom, tailored to your own needs, we will practice 5\u20136 cases or interview scenarios followed by sample questions, practical advice, and very detailed in-depth constructive feedback to identify strengths and address any concerns regarding your readiness.",
       cost: "$130.00",
+      image: SessionImage2Hour,
     },
   ];
+
+  // ----- Booking form state -----
+  const SESSION_OPTIONS = [
+    "1-Hour Case-based Practice ($65)",
+    "2-Hour Mock Session ($130)",
+    "Customized Session (please describe)",
+  ];
+
+  const [booking, setBooking] = useState({
+    sessionType: SESSION_OPTIONS[0],
+    date: "",
+    time: "",
+    name: "",
+    email: "",
+    notes: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const updateBooking = (k) => (e) =>
+    setBooking({ ...booking, [k]: e.target.value });
+
+  const handleBookingSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(
+      `Booking request \u2014 ${booking.sessionType}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${booking.name}\n` +
+        `Email: ${booking.email}\n` +
+        `Session: ${booking.sessionType}\n` +
+        `Preferred date: ${booking.date}\n` +
+        `Preferred time: ${booking.time}\n\n` +
+        `Notes:\n${booking.notes || "(none provided)"}\n`
+    );
+    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+  };
+
+  const inputClass =
+    "w-full rounded-xl border border-stone-200 bg-[#faf6ee] px-4 py-3 text-[15px] text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-700/30 focus:border-amber-700/40 transition";
+
+  // today's date for min on the date picker (prevents past dates)
+  const today = new Date().toISOString().split("T")[0];
 
   return (
     <section id="booking" className="py-20 md:py-28 bg-[#efe7d8]/60">
@@ -741,14 +982,7 @@ function Booking() {
             Once you&rsquo;ve selected a date and time you&rsquo;ll receive an
             email confirming your booking. I&rsquo;ll reach out to you 24 hours
             before your booking to discuss your objectives for our session
-            together. Here&rsquo;s a helpful{" "}
-            <a
-              href="#contact"
-              className="text-amber-800 underline underline-offset-2 hover:text-amber-900"
-            >
-              time conversion tool
-            </a>{" "}
-            to confirm the equivalent time in your region.
+            together.
           </p>
         </Reveal>
 
@@ -768,62 +1002,198 @@ function Booking() {
 
         {/* Session cards */}
         <div className="mt-12 space-y-6">
-          {sessions.map((s, i) => (
-            <Reveal key={s.title} delay={200 + i * 80}>
-              <div className="bg-white rounded-3xl border border-stone-100 shadow-sm overflow-hidden grid md:grid-cols-2 gap-0">
-                {/* [EDIT: SESSION IMAGE] — replace this placeholder with a session image */}
-                <div className="bg-gradient-to-br from-[#1f4d52] to-[#16383c] flex items-center justify-center p-10 min-h-[240px]">
-                  <div className="text-center text-amber-50/70">
-                    <Icon
-                      path={icons.stethoscope}
-                      className="w-12 h-12 mx-auto mb-3 opacity-70"
-                    />
-                    <p className="text-sm">[EDIT: SESSION IMAGE]</p>
+          {sessions.map((s, i) => {
+            const Img = s.image;
+            return (
+              <Reveal key={s.title} delay={200 + i * 80}>
+                <div className="bg-white rounded-3xl border border-stone-100 shadow-sm overflow-hidden grid md:grid-cols-2 gap-0">
+                  {/* [EDIT: SESSION IMAGE] — swap <Img /> for an <img> if you have a photo */}
+                  <div className="min-h-[240px] md:min-h-[280px] overflow-hidden">
+                    <Img />
+                  </div>
+
+                  {/* Session details */}
+                  <div className="p-7 md:p-8">
+                    <h3 className="text-lg md:text-xl font-medium text-stone-800 leading-snug">
+                      {s.title}
+                    </h3>
+
+                    <p className="mt-3 flex items-center gap-2 text-sm text-stone-600">
+                      <Icon
+                        path={icons.compass}
+                        className="w-4 h-4 text-stone-400"
+                      />
+                      {s.mode}
+                    </p>
+
+                    <p className="mt-4 text-sm text-stone-600 leading-relaxed">
+                      {s.desc}{" "}
+                      {/* [EDIT: PRICING] */}
+                      <span className="font-medium text-stone-800">
+                        COST: {s.cost}
+                      </span>{" "}
+                      (Payable via e-transfer or PayPal following your session.)
+                    </p>
+
+                    <p className="mt-5 text-xs text-stone-500 leading-relaxed">
+                      <span className="font-medium text-stone-700">
+                        Cancellation Policy:
+                      </span>{" "}
+                      24 hours notice is required via email for cancelling
+                      sessions. Cancelled sessions with less than 24-hours
+                      notice will be invoiced for half of the cost of the
+                      session. This cancellation policy also applies to
+                      same-day bookings. Failure to show up for a scheduled
+                      session will result in being billed for the full cost
+                      of the missed session.
+                    </p>
+
+                    <div className="mt-6">
+                      <a
+                        href="#booking-form"
+                        className="inline-flex items-center justify-center rounded-full bg-stone-800 px-6 py-2.5 text-sm font-medium text-amber-50 shadow-sm transition-all duration-300 hover:bg-stone-700 hover:shadow-md hover:-translate-y-0.5"
+                      >
+                        Book a Session
+                      </a>
+                    </div>
                   </div>
                 </div>
+              </Reveal>
+            );
+          })}
+        </div>
 
-                {/* Session details */}
-                <div className="p-7 md:p-8">
-                  <h3 className="text-lg md:text-xl font-medium text-stone-800 leading-snug">
-                    {s.title}
-                  </h3>
+        {/* ===== Booking form ===== */}
+        <Reveal delay={120}>
+          <div
+            id="booking-form"
+            className="mt-16 bg-white rounded-3xl border border-stone-100 shadow-sm p-7 md:p-10 scroll-mt-24"
+          >
+            <div className="text-center mb-8">
+              <p className="text-xs tracking-[0.25em] uppercase text-amber-800/70 font-medium mb-3">
+                Schedule Your Session
+              </p>
+              <h3 className="text-2xl md:text-3xl font-serif text-stone-800">
+                Select a date and time
+              </h3>
+              <p className="mt-3 text-sm text-stone-500 max-w-lg mx-auto">
+                Choose a session, share your preferred date and time, and I&rsquo;ll
+                confirm your booking by email.
+              </p>
+            </div>
 
-                  <p className="mt-3 flex items-center gap-2 text-sm text-stone-600">
-                    <Icon path={icons.compass} className="w-4 h-4 text-stone-400" />
-                    {s.mode}
-                  </p>
+            <form onSubmit={handleBookingSubmit} className="space-y-4">
+              {/* Session type */}
+              <div>
+                <label className="block text-sm text-stone-600 mb-1.5">
+                  Session type
+                </label>
+                <select
+                  className={inputClass}
+                  value={booking.sessionType}
+                  onChange={updateBooking("sessionType")}
+                >
+                  {SESSION_OPTIONS.map((opt) => (
+                    <option key={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
 
-                  <p className="mt-4 text-sm text-stone-600 leading-relaxed">
-                    {s.desc}{" "}
-                    {/* [EDIT: PRICING] */}
-                    <span className="font-medium text-stone-800">
-                      COST: {s.cost}
-                    </span>{" "}
-                    (Payable via e-transfer or PayPal following your session.)
-                  </p>
-
-                  <p className="mt-5 text-xs text-stone-500 leading-relaxed">
-                    <span className="font-medium text-stone-700">
-                      Cancellation Policy:
-                    </span>{" "}
-                    24 hours notice is required via email for cancelling
-                    sessions. Cancelled sessions with less than 24-hours notice
-                    will be invoiced for half of the cost of the session. This
-                    cancellation policy also applies to same-day bookings.
-                    Failure to show up for a scheduled session will result in
-                    being billed for the full cost of the missed session.
-                  </p>
-
-                  <div className="mt-6">
-                    <PrimaryButton href="#contact" className="!px-6 !py-2.5">
-                      Request a Session
-                    </PrimaryButton>
-                  </div>
+              {/* Date + Time */}
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm text-stone-600 mb-1.5">
+                    Preferred date
+                  </label>
+                  <input
+                    type="date"
+                    min={today}
+                    className={inputClass}
+                    value={booking.date}
+                    onChange={updateBooking("date")}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm text-stone-600 mb-1.5">
+                    Preferred time
+                  </label>
+                  <input
+                    type="time"
+                    className={inputClass}
+                    value={booking.time}
+                    onChange={updateBooking("time")}
+                    required
+                  />
                 </div>
               </div>
-            </Reveal>
-          ))}
-        </div>
+
+              {/* Name + Email */}
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm text-stone-600 mb-1.5">
+                    Your name
+                  </label>
+                  <input
+                    type="text"
+                    className={inputClass}
+                    placeholder="Full name"
+                    value={booking.name}
+                    onChange={updateBooking("name")}
+                    required
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm text-stone-600 mb-1.5">
+                    Your email
+                  </label>
+                  <input
+                    type="email"
+                    className={inputClass}
+                    placeholder="you@example.com"
+                    value={booking.email}
+                    onChange={updateBooking("email")}
+                    required
+                  />
+                </div>
+              </div>
+
+              {/* Notes */}
+              <div>
+                <label className="block text-sm text-stone-600 mb-1.5">
+                  Notes <span className="text-stone-400">(optional)</span>
+                </label>
+                <textarea
+                  rows={4}
+                  className={inputClass + " resize-none"}
+                  placeholder="Anything you'd like me to know in advance: pathway, exam timeline, areas to focus on, etc."
+                  value={booking.notes}
+                  onChange={updateBooking("notes")}
+                />
+              </div>
+
+              <div className="pt-2 flex flex-col items-center gap-3">
+                <button
+                  type="submit"
+                  className="w-full sm:w-auto rounded-full bg-stone-800 px-10 py-3.5 text-sm font-medium text-amber-50 shadow-sm transition-all duration-300 hover:bg-stone-700 hover:shadow-md hover:-translate-y-0.5"
+                >
+                  Request Booking
+                </button>
+                {submitted && (
+                  <p className="text-sm text-amber-800/80">
+                    Opening your email app to complete your request &mdash;
+                    thank you!
+                  </p>
+                )}
+                <p className="text-xs text-stone-400 text-center max-w-md">
+                  Payment is collected via e-transfer or PayPal following your
+                  session. You will receive a confirmation email once your
+                  booking is set.
+                </p>
+              </div>
+            </form>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -840,7 +1210,7 @@ function Testimonials() {
           <SectionHeading
             eyebrow="In Their Words"
             title="What applicants share"
-            intro="Placeholder testimonials — replace these with real feedback when available."
+            intro="Reflections from students and applicants who have worked with Dr. Qasim on their exam preparation and residency journey."
           />
         </Reveal>
         <div className="mt-14 grid md:grid-cols-3 gap-5">
@@ -863,12 +1233,6 @@ function Testimonials() {
             </Reveal>
           ))}
         </div>
-        <Reveal>
-          <p className="mt-8 text-center text-xs text-stone-400 italic">
-            Note: The testimonials above are placeholders and can be replaced
-            with verified feedback at any time.
-          </p>
-        </Reveal>
       </div>
     </section>
   );
